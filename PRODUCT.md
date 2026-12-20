@@ -20,15 +20,15 @@ A young developer from Medellín who combines web development, game development 
 
 ## Operating Context
 
-Visitors arrive from direct links, social media, or job platforms. They browse on both desktop and mobile. The site is a single-page portfolio with sections: hero, about, projects, interactive bot demo, and contact. Deployed on Netlify with a serverless function powering the chatbot (Groq API / Llama 3.1).
+Visitors arrive from direct links, social media, or job platforms. They browse on both desktop and mobile. The site is a single-page portfolio with sections: hero, about, projects, interactive bot demo, and contact. Deployed on Netlify with a serverless function powering the chatbot (Groq API / openai/gpt-oss-20b).
 
 ## Capabilities and Constraints
 
 - Static HTML/CSS/JS — no build step, no framework
 - Netlify hosting with serverless functions
 - AI chatbot (POP'S BOT) as a live interactive demo, powered by Groq
-- Four showcase projects: clothing brand e-commerce, creative landing page, Roblox game (Social Club), Telegram crypto bot (POP'S)
-- 1 year of experience, 6 projects total
+- Seven projects including H&G, LAO Denim, TechFlow, Social Club, POP’S, Pulsar Radar and MerkaLatina
+- 2 years of experience, 7 projects total
 - Content entirely in Spanish
 
 ## Brand Commitments
@@ -42,9 +42,9 @@ Visitors arrive from direct links, social media, or job platforms. They browse o
 
 ## Evidence on Hand
 
-- Four live project links (Netlify-hosted sites, Roblox game, Telegram bot)
+- Seven live project links (Netlify-hosted sites, Roblox game, Telegram bot)
 - Screenshots for each project (PNG files in repo root)
-- NFT-style character avatar
+- Custom coffee cup logo
 - Working AI chatbot demo with real API integration
 - No testimonials, case studies, or press. Future work must not fabricate these.
 
