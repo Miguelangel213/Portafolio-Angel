@@ -75,39 +75,76 @@ document
   .querySelectorAll(".reveal, .fade-up")
   .forEach((el) => revealObserver.observe(el));
 
-function animarContador(el) {
-  const target = parseInt(el.dataset.target);
-  const inicio = performance.now();
-
-  function update(now) {
-    const prog = Math.min((now - inicio) / 1500, 1);
-    const ease = 1 - Math.pow(1 - prog, 3);
-
-    el.textContent = Math.floor(ease * target);
-
-    if (prog < 1) requestAnimationFrame(update);
-    else el.textContent = target + "+";
-  }
-
-  requestAnimationFrame(update);
-}
-
-const statsObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) {
-        e.target
-          .querySelectorAll(".stat-numero[data-target]")
-          .forEach(animarContador);
-        statsObserver.unobserve(e.target);
-      }
-    });
-  },
-  { threshold: 0.5 },
-);
-
+// El número real permanece en el documento para lectores de pantalla.
 const stats = document.querySelector(".stats-rapidos");
-if (stats) statsObserver.observe(stats);
+const quiet = matchMedia("(prefers-reduced-motion: reduce)");
+function girar(el, i) {
+  const n = Number(el.textContent.trim());
+  if (!Number.isInteger(n) || n < 0 || n > 9) return;
+  const mask = document.createElement("span"),
+    drum = document.createElement("span");
+  mask.className = "ruleta";
+  mask.setAttribute("aria-hidden", "true");
+  drum.className = "tambor";
+  for (let d = 0; d < 10; d++) {
+    const digit = document.createElement("span");
+    digit.textContent = d;
+    digit.style.setProperty("--angulo", -36 * d + "deg");
+    drum.append(digit);
+  }
+  mask.append(drum);
+  el.append(mask);
+  const delay = 180 + i * 145,
+    duration = 1450 + i * 120;
+  const rotation = drum.animate(
+    [
+      { transform: "rotateX(0deg)" },
+      { transform: "rotateX(" + (360 + n * 36) + "deg)" },
+    ],
+    { duration, delay, easing: "cubic-bezier(.22,.43,.16,1)", fill: "both" },
+  );
+  el.animate(
+    [
+      { transform: "scale(.78)" },
+      { transform: "scale(1)", offset: 0.32 },
+      { transform: "scale(1)", offset: 0.8 },
+      { transform: "scale(1.14)", offset: 0.92 },
+      { transform: "scale(1)" },
+    ],
+    { duration: duration + 160, delay, fill: "backwards" },
+  );
+  rotation.onfinish = rotation.oncancel = () => mask.remove();
+}
+if (stats && Element.prototype.animate) {
+  let listo = true;
+  const detener = () => {
+    stats
+      .getAnimations({ subtree: true })
+      .filter(
+        (a) =>
+          a instanceof Animation && a.effect?.target?.closest(".stat-numero"),
+      )
+      .forEach((a) => a.finish());
+  };
+  quiet.addEventListener("change", () => {
+    if (quiet.matches) detener();
+  });
+  new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) {
+        detener();
+        listo = true;
+        return;
+      }
+      if (!listo || entry.intersectionRatio < 0.55 || quiet.matches) return;
+      listo = false;
+      stats
+        .querySelectorAll(".stat:not(.disponible) .stat-numero")
+        .forEach(girar);
+    },
+    { threshold: [0, 0.55] },
+  ).observe(stats);
+}
 
 window.onload = function () {
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches)

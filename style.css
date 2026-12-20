@@ -1552,3 +1552,37 @@ nav {
   opacity: 0.55;
   cursor: wait;
 }
+
+.stat:not(.disponible) .stat-numero {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 1.6em;
+  font-variant-numeric: tabular-nums;
+}
+.ruleta {
+  position: absolute;
+  inset: -.1em 0;
+  overflow: hidden;
+  color: var(--color-acento);
+  perspective: 8em;
+  mask-image: linear-gradient(transparent, #000 20% 80%, transparent);
+}
+.tambor {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: center center -1.85em;
+}
+.tambor span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  backface-visibility: hidden;
+  transform-origin: center center -1.85em;
+  transform: rotateX(var(--angulo));
+}
+.stat-numero:has(.ruleta) {
+  color: transparent;
+}
